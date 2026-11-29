@@ -1,4 +1,4 @@
-const CACHE = "rondasqr-shell-v2";
+const CACHE = "rondasqr-shell-v3";
 
 const FILES = [
   "./",
