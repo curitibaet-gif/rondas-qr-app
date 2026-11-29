@@ -352,9 +352,16 @@ async function save() {
 
   stopPhoto();
 
+  if (row.latitude !== null && row.longitude !== null) {
   status(
-    "Registro salvo neste aparelho. Pendências preservadas para sincronização."
+    "Registro salvo. GPS capturado: " +
+    row.latitude + ", " + row.longitude
   );
+} else {
+  status(
+    "Registro salvo, mas o GPS não foi capturado. Verifique a permissão de localização."
+  );
+}
 
   await render();
 }
