@@ -176,9 +176,9 @@ async function scan() {
         imagem.height
       );
 
-      if (resultado && setArea(resultado.data)) {
+      if (resultado) {
         stopScan();
-
+alert ("CONTEÚDO DO QR CODE: " + resultado.data);
         status(
           "QR Code lido. Agora fotografe o local."
         );
