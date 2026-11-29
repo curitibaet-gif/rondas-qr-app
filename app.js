@@ -179,7 +179,8 @@ async function scan() {
       if (resultado) {
         stopScan();
 alert ("CONTEÚDO DO QR CODE: " + resultado.data);
-        status(
+        return;
+        }
           "QR Code lido. Agora fotografe o local."
         );
       }
