@@ -394,11 +394,21 @@ async function render() {
 
     d.className = "item";
 
+    const gps =
+      r.latitude != null &&
+      r.longitude != null
+        ? " — GPS: " +
+          Number(r.latitude).toFixed(6) +
+          ", " +
+          Number(r.longitude).toFixed(6)
+        : " — GPS não capturado";
+
     d.textContent =
       new Date(r.clientTime).toLocaleString() +
       " — " + r.guard +
       " — " + r.areaCode +
-      " — " + r.syncStatus;
+      " — " + r.syncStatus +
+      gps;
 
     $("records").appendChild(d);
   });
@@ -408,7 +418,6 @@ async function render() {
       "Ainda não há registros neste aparelho.";
   }
 }
-
 // EXPORTAR REGISTROS PARA BACKUP
 async function exportRows() {
   const rows = await dbAll();
