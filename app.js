@@ -181,12 +181,7 @@ async function scan() {
 alert("CONTEÚDO DO QR CODE: " + resultado.data);
         return;
         }
-          "QR Code lido. Agora fotografe o local."
-        );
-      }
-
     }, 300);
-
   } catch (erro) {
     status(
       "Não foi possível abrir a câmera. Verifique a permissão do aparelho."
