@@ -189,10 +189,11 @@ async function scan() {
         imagem.height
       );
 
-      if (resultado) {
+      if (resultado && setArea(resultado.data)) {
         stopScan();
-alert("CONTEÚDO DO QR CODE: " + resultado.data);
-        return;
+        status (
+          "QR Code lido.Agora fotografe o local."
+          );
         }
     }, 300);
   } catch (erro) {
