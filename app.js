@@ -146,7 +146,7 @@ async function scan() {
         return;
       }
 
-      const largura = 480;
+      const largura = 960;
 
       const altura = Math.round(
         video.videoHeight * largura / video.videoWidth
