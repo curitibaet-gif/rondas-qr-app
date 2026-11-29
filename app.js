@@ -5,10 +5,71 @@ function dbOpen(){return new Promise((resolve,reject)=>{const req=indexedDB.open
 async function dbAll(){const db=await dbOpen();return new Promise((resolve,reject)=>{const t=db.transaction(STORE,"readonly"),r=t.objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result.sort((a,b)=>b.clientTime-a.clientTime));r.onerror=()=>reject(r.error)})}
 async function dbPut(row){const db=await dbOpen();return new Promise((resolve,reject)=>{const t=db.transaction(STORE,"readwrite");t.objectStore(STORE).put(row);t.oncomplete=resolve;t.onerror=()=>reject(t.error)})}
 function status(text){$("msg").textContent=text;$("msg").classList.remove("hidden")}
-function validArea(c){return /^AREA(?:0[1-9]|1[0-9]|20)$/.test(c)}
+function validArea(c){
+  return /^AREA(?:0[1-9]|1[0-9]|2[0-4])$/.test(c);
+}
 function setArea(c){c=String(c||"").trim().toUpperCase();if(!validArea(c)){areaCode="";$("area").textContent="Código inválido. Use AREA01 a AREA20.";$("area").classList.remove("hidden");return false}areaCode=c;$("code").value=c;$("area").textContent="Área identificada: "+c;$("area").classList.remove("hidden");return true}
 async function start(){if(!$("guard").value.trim()){alert("Informe o usuário ou nome do vigilante.");return}active=true;$("access").classList.add("hidden");$("work").classList.remove("hidden");status("Ronda iniciada localmente. Faça a leitura do QR Code.");}
-async function scan(){if(!active)return;if(!("BarcodeDetector" in window)){status("Leitor automático indisponível neste navegador. Digite o código da área no campo abaixo (ex.: AREA01).");return}
+async function scan() {
+  if (!active) return;
+
+  if (typeof jsQR !== "function") {
+    status("Biblioteca de leitura QR não carregada.");
+    return;
+  }
+
+  try {
+    media = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: "environment" } },
+      audio: false
+    });
+
+    const video = $("video");
+    const canvas = $("canvas");
+    const contexto = canvas.getContext("2d", {
+      willReadFrequently: true
+    });
+
+    video.srcObject = media;
+    video.classList.remove("hidden");
+
+    await video.play();
+
+    scanTimer = setInterval(() => {
+      if (!video.videoWidth || !video.videoHeight) return;
+
+      const largura = 480;
+      const altura = Math.round(
+        video.videoHeight * largura / video.videoWidth
+      );
+
+      canvas.width = largura;
+      canvas.height = altura;
+
+      contexto.drawImage(video, 0, 0, largura, altura);
+
+      const imagem = contexto.getImageData(
+        0, 0, largura, altura
+      );
+
+      const resultado = jsQR(
+        imagem.data,
+        imagem.width,
+        imagem.height
+      );
+
+      if (resultado && setArea(resultado.data)) {
+        stopScan();
+        status("QR Code lido. Agora fotografe o local.");
+      }
+    }, 300);
+
+  } catch (erro) {
+    status(
+      "Não foi possível abrir a câmera. Verifique a permissão do aparelho."
+    );
+  }
+}
 try{detector=new BarcodeDetector({formats:["qr_code"]});media=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});$("video").srcObject=media;$("video").classList.remove("hidden");await $("video").play();scanTimer=setInterval(async()=>{try{const codes=await detector.detect($("video"));if(codes.length&&setArea(codes[0].rawValue)){stopScan();status("QR Code lido. Agora fotografe o local.")}}catch(e){}},350)}catch(e){status("Não foi possível abrir o leitor. Verifique a permissão da câmera e informe o código manualmente.")}}
 function stopScan(){clearInterval(scanTimer);scanTimer=null;if(media){media.getTracks().forEach(t=>t.stop());media=null}$("video").classList.add("hidden")}
 async function openPhoto(){try{photoStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});$("photoVideo").srcObject=photoStream;$("photoVideo").classList.remove("hidden");$("capture").classList.remove("hidden")}catch(e){status("Permita o acesso à câmera para fotografar a área.")}}
