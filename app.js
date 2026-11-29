@@ -178,7 +178,7 @@ async function scan() {
 
       if (resultado) {
         stopScan();
-alert ("CONTEÚDO DO QR CODE: " + resultado.data);
+alert("CONTEÚDO DO QR CODE: " + resultado.data);
         return;
         }
           "QR Code lido. Agora fotografe o local."
