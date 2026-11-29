@@ -9,6 +9,7 @@ let scanTimer = null;
 
 const DB_NAME = "rondasqr-local";
 const STORE = "records";
+const SERVER_URL = "https://script.google.com/macros/s/AKfycbwypS41PM--a9sWjtlnlAVrKkvQCpD2D3Mk6_ObsCnDvNhca68OKltP-wRI1WEN5swr/exec";
 
 // ABRIR BANCO DE DADOS
 function dbOpen() {
