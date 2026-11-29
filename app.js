@@ -73,13 +73,24 @@ function validArea(c) {
 
 // IDENTIFICAR ÁREA
 function setArea(c) {
-  c = String(c || "").trim().toUpperCase();
+  c = String(c || "")
+    .trim()
+    .toUpperCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, "");
+
+  const match = c.match(/^AREA(\d{1,2})$/);
+
+  if (match) {
+    c = "AREA" + match[1].padStart(2, "0");
+  }
 
   if (!validArea(c)) {
     areaCode = "";
 
     $("area").textContent =
-      "Código inválido. Use AREA01 até AREA24.";
+      "Código inválido. Use ÁREA 1 até ÁREA 24.";
 
     $("area").classList.remove("hidden");
 
@@ -89,7 +100,9 @@ function setArea(c) {
   areaCode = c;
   $("code").value = c;
 
-  $("area").textContent = "Área identificada: " + c;
+  $("area").textContent =
+    "Área identificada: " + c;
+
   $("area").classList.remove("hidden");
 
   return true;
