@@ -60,7 +60,17 @@ async function dbPut(row) {
     t.onerror = () => reject(t.error);
   });
 }
+// CONVERTER FOTO PARA BASE64
+function fotoParaBase64(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
 
+    reader.onloadend = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+
+    reader.readAsDataURL(blob);
+  });
+}
 // MOSTRAR MENSAGEM
 function status(text) {
   $("msg").textContent = text;
