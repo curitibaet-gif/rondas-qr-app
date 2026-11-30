@@ -527,7 +527,6 @@ async function testarConexaoServidor() {
     alert("Falha na comunicação: " + erro.message);
   }
 }
-testarConexaoServidor();
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
