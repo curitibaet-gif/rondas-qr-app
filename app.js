@@ -508,25 +508,6 @@ window.addEventListener("offline", updateNet);
 updateNet();
 
 render();
-// TESTAR COMUNICAÇÃO COM APPS SCRIPT
-async function testarConexaoServidor() {
-  try {
-    const resposta = await fetch(
-      SERVER_URL + "?teste=conexao",
-      {
-        method: "GET",
-        redirect: "follow"
-      }
-    );
-
-    const dados = await resposta.json();
-
-    alert(JSON.stringify(dados));
-
-  } catch (erro) {
-    alert("Falha na comunicação: " + erro.message);
-  }
-}
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
