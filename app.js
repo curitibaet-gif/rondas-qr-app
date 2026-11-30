@@ -306,21 +306,13 @@ async function save() {
       : String(Date.now()) + "-" + Math.random(),
 
     guard: $("guard").value.trim(),
-
     shift: $("shift").value,
-
     areaCode: areaCode,
-
     clientTime: now.getTime(),
-
     clientTimeISO: now.toISOString(),
-
     photo: photoBlob,
-
     latitude: null,
-
     longitude: null,
-
     syncStatus: "PENDENTE"
   };
 
@@ -343,8 +335,18 @@ async function save() {
       row.longitude = p.coords.longitude;
 
     } catch (e) {
-      // GPS ainda não disponível
+      status("GPS não capturado. Autorize a localização e tente novamente.");
+      return;
     }
+  } else {
+    status("Este aparelho não disponibiliza localização GPS.");
+    return;
+  }
+
+  // CONFIRMAR GPS OBRIGATÓRIO
+  if (row.latitude === null || row.longitude === null) {
+    status("GPS obrigatório. A ronda não foi salva.");
+    return;
   }
 
   // GRAVAR NO BANCO LOCAL
@@ -363,16 +365,10 @@ async function save() {
 
   stopPhoto();
 
-  if (row.latitude !== null && row.longitude !== null) {
   status(
-    "Registro salvo. GPS capturado: " +
+    "Registro salvo com sucesso. GPS capturado: " +
     row.latitude + ", " + row.longitude
   );
-} else {
-  status(
-    "Registro salvo, mas o GPS não foi capturado. Verifique a permissão de localização."
-  );
-}
 
   await render();
 }
